@@ -72,7 +72,7 @@ button:disabled{opacity:0.45;cursor:not-allowed;transform:none}
 <body>
 <div id="root"></div>
 <script>
-window.onerror=(m,u,l)=>alert("エラー "+l+"行目: "+m);
+window.onerror=(m,u,l)=>{if(l>0)alert("エラー "+l+"行目: "+m);};
 </script>
 <script>
 /* === PART 02/30 END === */
