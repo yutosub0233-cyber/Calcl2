@@ -2006,8 +2006,7 @@ setInterval(()=>{
     pushAiChat(ai,AI_TALKS[Math.floor(Math.random()*AI_TALKS.length)]);
   }
   const activeTag=document.activeElement?document.activeElement.tagName:"";
-  if(!ST.modal&&S.tab!=="a"&&activeTag!=="INPUT"&&activeTag!=="TEXTAREA")render();
-},200);
+  if(!ST.modal&&S.tab!=="a"&&activeTag!=="INPUT"&&activeTag!=="TEXTAREA"&&activeTag!=="SELECT")render();
 </script>
 </body>
 </html>
