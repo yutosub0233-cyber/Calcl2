@@ -111,13 +111,14 @@ const RAR_DOTS=["🟢","🔵","🟣","🔴","🟡"];
 const AREA_ICOS=["🟢","🌲","🦂","❄️","🐉","👼","👁️"];
 
 const G_GACHAS=[
-  {id:"g1",name:"ボロいガチャ",cost:1000,wts:[100,0,0,0,0],cls:"sm"},
+  {id:"g1",name:"ボロいガチャ",cost:5000,wts:[100,0,0,0,0],cls:"sm"},
   {id:"g2",name:"ガチャ",cost:50000,wts:[60,40,0,0,0],cls:"sm"},
   {id:"g3",name:"ちょっといいガチャ",cost:100000,wts:[55,30,15,0,0],cls:"b-btn sm"},
   {id:"g4",name:"古いガチャ",cost:30000000,wts:[45,20,25,10,0],cls:"u-btn sm"},
   {id:"g5",name:"運試しガチャ",cost:50000000,wts:[50,30,10,9,1],cls:"p-btn sm"},
   {id:"g6",name:"超高級ガチャ",cost:100000000,wts:[45,20,20,10,5],cls:"rpg-btn sm"}
 ];
+
 const S_GACHAS=[
   {id:"s1",name:"魔石ガチャ",cost:2000,wts:[0,0,0,20,80],cls:"b-btn sm"},
   {id:"s2",name:"上位魔石ガチャ(LEG確定)",cost:5000,wts:[0,0,0,0,100],cls:"u-btn sm"},
@@ -210,6 +211,7 @@ const DEF_SAVE=()=>({
   skipDay:"",skipUsed:0,
   clkDay:"",clkUsed:0,
   daily:{day:"",list:[],allClaimed:0},
+  raid:{weekId:"",kills:0,maxHp:1e11,curHp:1e11,cleared:0},
   presets:{
     pt:[{name:"PT1",uids:[]},{name:"PT2",uids:[]},{name:"PT3",uids:[]}],
     ring:[{name:"装備1",id:null},{name:"装備2",id:null},{name:"装備3",id:null}]
@@ -219,6 +221,22 @@ const DEF_SAVE=()=>({
   notes:"英単語:\n1. abandon 捨てる\n2. abstract 抽象的な\n3. abundant 豊富な",
   logs:["冒険を開始した！"],mktLogs:[],chats:[],mkt:[],mktT:0,tab:"b"
 });
+
+function getWeekKey(d=new Date()){
+  const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const day=dt.getDay();
+  const diff=(day===0?-6:1-day);
+  dt.setDate(dt.getDate()+diff);
+  return dt.toDateString();
+}
+function ensureRaid(){
+  const wk=getWeekKey();
+  if(!S.raid||typeof S.raid.kills!=="number")S.raid={weekId:wk,kills:0,maxHp:1e11,curHp:1e11,cleared:0};
+  if(S.raid.weekId!==wk){
+    const hp=1e11*Math.pow(2,S.raid.kills);
+    S.raid.weekId=wk;S.raid.maxHp=hp;S.raid.curHp=hp;S.raid.cleared=0;
+  }
+}
 
 let S=DEF_SAVE();
 let ST={
