@@ -439,6 +439,7 @@ function monStat(u){
   let st=u.lv<=1000?(baseUnit*u.lv):(baseUnit*1000+(u.lv-1000));
   if(m.pas==="攻撃+5%")st=Math.floor(st*1.05);
   if(S.dexLoop>0)st=Math.floor(st*(1+S.dexLoop*0.05));
+  if(u.awk>0)st=Math.floor(st*Math.pow(1.5,u.awk));
   return st;
 }
 function calcBattlePreview(){
